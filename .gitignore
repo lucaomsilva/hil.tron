@@ -13,8 +13,5 @@ env/
 dist/
 *.egg-info/
 
-# Software to test the HDL modules
-software/tmp/
-
 # HDL compiled files
 build/
