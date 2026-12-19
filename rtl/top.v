@@ -175,3 +175,5 @@ module top (
   assign LED = 6'b111111;
 
 endmodule
+
+// TODO: Create a type of data size
