@@ -55,7 +55,7 @@ NC     := \033[0m
 help: ## Display this help message
 	@echo -e "$(BLUE)BitStream.Flow Makefile$(NC)"
 	@echo ""
-	@awk 'BEGIN {FS = ":.*##"; printf "Usage:\n  make $(GREEN)<target>$(NC)\n"} /^[a-zA-Z_0-9\/-]+:.*?##/ { printf "  $(GREEN)%-25s$(NC) %s\n", $$1, $$2 } /^##@/ { printf "\n$(BLUE)%s$(NC)\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*##"; printf "Usage:\n  make $(GREEN)<target>$(NC)\n"} /^[a-zA-Z_0-9\/%-]+:.*?##/ { printf "  $(GREEN)%-25s$(NC) %s\n", $$1, $$2 } /^##@/ { printf "\n$(BLUE)%s$(NC)\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 	@echo ""
 
 ##@ Compilation Rules
@@ -239,12 +239,12 @@ clean: ## Clean build directory
 	@rm -rf $(BUILD_DIR)
 	@echo -e "$(GREEN)>> Clean complete.$(NC)"
 
-##@ HIL Connection
+##@ Host Software
 
-.PHONY: connection-build
-connection-build: ## Build the HIL connection software
-	@$(MAKE) -C ./software/hil.tron-connection build
+.PHONY: connection-%
+connection-%: ## Run <target> of software/hil.tron-connection (build, run, clean, ...)
+	@$(MAKE) -C ./software/hil.tron-connection $*
 
-.PHONY: connection-clean
-connection-clean: ## Clean the HIL connection software
-	@$(MAKE) -C ./software/hil.tron-connection clean
+.PHONY: aircraft-pitch-%
+aircraft-pitch-%: ## Run <target> of software/aircraft_pitch (build, run-continuous, run-discrete, clean, ...)
+	@$(MAKE) -C ./software/aircraft_pitch $*
